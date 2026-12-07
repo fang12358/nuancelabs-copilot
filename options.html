@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>NuanceLabs 口语助手 - 设置</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 20px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      background: #334155;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: #475569;
+      border-color: #38bdf8;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+    .hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #38bdf8;
+    }
+    details {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 18px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7dd3fc;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #0284c7;
+      color: #fff;
+      flex: 1;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+    .btn-test {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-test:hover {
+      background: #475569;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      min-height: 20px;
+      line-height: 1.5;
+    }
+    .status.ok { color: #4ade80; }
+    .status.err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ NuanceLabs 口语助手设置</h1>
+    <p class="subtitle">配置你的 OpenAI 或兼容接口（所有 Key 仅保存在本地浏览器，不会上传到任何第三方服务器）。</p>
+
+    <div class="presets">
+      <span style="font-size:12px;color:#94a3b8;align-self:center;">常用预设：</span>
+      <button class="preset-btn" data-preset="openai">OpenAI</button>
+      <button class="preset-btn" data-preset="siliconflow">硅基流动 SiliconFlow</button>
+      <button class="preset-btn" data-preset="groq">Groq (超快)</button>
+      <button class="preset-btn" data-preset="deepseek">DeepSeek</button>
+      <button class="preset-btn" data-preset="gemini">Gemini (OpenAI兼容)</button>
+    </div>
+
+    <div class="field">
+      <label for="baseUrl">API Base URL</label>
+      <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+      <div class="hint">填写到 /v1 为止即可，插件会自动拼接 /chat/completions</div>
+    </div>
+
+    <div class="field">
+      <label for="apiKey">API Key</label>
+      <input id="apiKey" type="password" placeholder="sk-..." />
+    </div>
+
+    <div class="field">
+      <label for="model">模型名称 (Model)</label>
+      <input id="model" type="text" placeholder="gpt-4o-mini" />
+      <div class="hint">⚡ 提速建议：硅基流动推荐用 <b>Qwen/Qwen2.5-7B-Instruct</b> 或 <b>THUDM/glm-4-9b-chat</b>（毫秒级首字）；切勿选 DeepSeek-R1 / QwQ 等慢速推理模型。</div>
+    </div>
+
+    <div class="field">
+      <label for="level">回答提示风格</label>
+      <select id="level">
+        <option value="beginner">零基础保姆级（短句、常用词、带音标连读与中文翻译）</option>
+        <option value="intermediate">自然对话级（更地道丰富的表达 + 延伸反问）</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="debounceMs">字幕停顿触发延迟 (毫秒)</label>
+      <input id="debounceMs" type="number" min="300" max="4000" step="100" value="700" />
+      <div class="hint">外教字幕停止变化多久后自动生成回答（句号/问号结尾会更快触发），推荐 500 ~ 900 毫秒</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-test" id="btn-test">🔌 测试连接</button>
+      <button class="btn btn-primary" id="btn-save">💾 保存设置</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

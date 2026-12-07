@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "NuanceLabs 英语陪练口语助手",
+  "version": "1.0.0",
+  "description": "实时读取 NuanceLabs 页面字幕，为零基础学习者即时生成简单地道的下一句英文回答、音标连读与中文翻译。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NuanceLabs 口语助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.nuancelabs.ai/*",
+        "https://*.emmaai.run/*",
+        "https://*.emma-ai.app/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
